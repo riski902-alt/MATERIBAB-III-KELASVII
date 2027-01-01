@@ -2,315 +2,639 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- viewport-fit=cover agar aman pada HP berponi/notch -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Informatika Fun - Kelas VII Bab III</title>
     
-    <!-- Google Fonts: Poppins -->
+    <!-- Google Fonts: Poppins (Dipertahankan) -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
-    <!-- FontAwesome untuk Ikon -->
+    <!-- FontAwesome untuk Dekorasi Background & Panah Navigasi (Dipertahankan) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
-        /* === VARIABEL WARNA & DESAIN (DISAMAKAN DENGAN INDEX 2) === */
+        /* =========================================================
+           1. VARIABEL WARNA & UKURAN (MUDAH DISESUAIKAN)
+           Semua palet warna utama asli website dipertahankan 100%.
+           ========================================================= */
         :root {
-            /* Background Utama (Solid Denim Blue) */
-            --bg-main: #4A7298;        
-            --card-bg: #1E3A5F;        /* Solid Navy Blue */
-            --card-hover-bg: #23436b;  /* Hover Navy Blue */
+            --bg-main: #4A7298;             /* Solid Denim Blue */
+            --card-bg: #1E3A5F;             /* Solid Navy Blue */
+            --card-hover-bg: #23436b;       /* Hover Navy Blue */
             --white: #FFFFFF;
 
             --text-main: #FFFFFF;
             --title-sub: #E5E7EB;
-            --navy-accent: #FFFFFF;
-            
-            /* Border & Highlights */
-            --border-default: 3px solid #88D4AB;  /* Highlight Hijau Mint */
-            --border-hover: 3px solid #A3E4C2;    /* Highlight Hijau Mint Cerah */
-            --icon-color: #88D4AB;                /* Warna Ikon Hijau Mint */
-            
-            --border-radius: 24px;
-            --shadow-soft: 0 6px 15px rgba(0, 0, 0, 0.2);
-            --shadow-hover: 0 15px 30px rgba(0, 0, 0, 0.4);
+            --icon-color: #88D4AB;          /* Hijau Mint Utama */
+            --accent-mint-light: #A3E4C2;   /* Hijau Mint Cerah (Hover) */
+            --card-glow: rgba(136, 212, 171, 0.26);
+
+            /* Ukuran responsif tombol & tata letak (selaras dengan Bab I) */
+            --list-max-width: 44rem;                                 /* Lebar maksimal konten di HP/Tablet kecil */
+            --card-min-height: clamp(4.15rem, 6.1vw, 5rem);          /* Tinggi tombol materi (Pertemuan 1–6) */
+            --card-action-min-height: clamp(4.35rem, 6.4vw, 5.2rem); /* Tinggi tombol Games & Sumatif */
+            --card-pad-y: clamp(0.74rem, 1.35vw, 1.02rem);           /* Ruang atas-bawah dalam tombol */
+            --card-pad-x: clamp(0.9rem, 1.85vw, 1.42rem);            /* Ruang kiri-kanan dalam tombol */
+            --card-gap: clamp(0.72rem, 1.25vw, 0.96rem);             /* Jarak antar tombol */
+            --icon-size: clamp(2.65rem, 4.2vw, 3.35rem);             /* Ukuran kotak ikon SVG */
+            --font-title: clamp(0.88rem, 1.32vw, 1.04rem);           /* Ukuran teks judul tombol */
+            --transition-smooth: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+
+            --border-radius: clamp(0.85rem, 1.3vw, 1.1rem);
+            --shadow-soft: 0 4px 14px rgba(0, 0, 0, 0.22);
+            --shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.34), 0 0 14px var(--card-glow);
         }
 
-        /* === RESET & BASE === */
-        * {
+        /* =========================================================
+           2. RESET DASAR & SCROLL HALUS
+           ========================================================= */
+        *, *::before, *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            /* Gaya scrollbar tipis untuk Firefox */
+            scrollbar-width: thin;
+            scrollbar-color: rgba(136, 212, 171, 0.65) rgba(30, 58, 95, 0.45);
+        }
+
+        /* Gaya scrollbar untuk Chrome, Edge, dan Safari */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(30, 58, 95, 0.45);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(136, 212, 171, 0.6);
+            border-radius: 9999px;
+            border: 2px solid rgba(30, 58, 95, 0.45);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-mint-light);
         }
 
         body {
+            width: 100%;
+            min-height: 100vh;          /* Cadangan browser lama */
+            min-height: 100dvh;         /* Tinggi layar dinamis */
+            font-family: 'Poppins', sans-serif;
             background-color: var(--bg-main);
             color: var(--text-main);
-            min-height: 100vh;
             position: relative;
-            overflow-x: hidden;
+            overflow-x: hidden;         /* Cegah scroll horizontal */
             display: flex;
-            justify-content: center;
-            padding-bottom: 24px;
+            flex-direction: column;
+            align-items: center;
         }
 
-        /* === FLOATING BACKGROUND DECORATION === */
+        /* =========================================================
+           3. DEKORASI LATAR BELAKANG (7 IKON ASLI DIPERTAHANKAN)
+           ========================================================= */
         .bg-decorations {
             position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
+            inset: 0;
+            width: 100%;
+            height: 100%;
             pointer-events: none;
             z-index: 0;
             opacity: 0.15;
+            overflow: hidden;
         }
 
         .bg-icon {
             position: absolute;
-            color: #FFFFFF;
-            animation: floatAnim 6s ease-in-out infinite alternate;
+            color: var(--white);
+            animation: floatAnim 7s ease-in-out infinite alternate;
         }
 
-        .bg-icon:nth-child(1) { top: 10%; left: 10%; font-size: 2rem; animation-delay: 0s; }
-        .bg-icon:nth-child(2) { top: 20%; right: 15%; font-size: 2.5rem; animation-delay: 1s; }
-        .bg-icon:nth-child(3) { top: 50%; left: 5%; font-size: 1.8rem; animation-delay: 2s; }
-        .bg-icon:nth-child(4) { bottom: 20%; right: 10%; font-size: 3rem; animation-delay: 0.5s; }
-        .bg-icon:nth-child(5) { top: 70%; left: 20%; font-size: 2.2rem; animation-delay: 1.5s; }
-        .bg-icon:nth-child(6) { top: 40%; right: 5%; font-size: 2rem; animation-delay: 0.8s; }
-        .bg-icon:nth-child(7) { bottom: 10%; left: 40%; font-size: 2.5rem; animation-delay: 2.5s; }
+        .bg-icon:nth-child(1) { top: 10%; left: 10%; font-size: clamp(1.5rem, 2.5vw, 2rem); animation-delay: 0s; }
+        .bg-icon:nth-child(2) { top: 20%; right: 15%; font-size: clamp(1.75rem, 3vw, 2.5rem); animation-delay: 1s; }
+        .bg-icon:nth-child(3) { top: 50%; left: 5%; font-size: clamp(1.4rem, 2.2vw, 1.8rem); animation-delay: 2s; }
+        .bg-icon:nth-child(4) { bottom: 20%; right: 10%; font-size: clamp(2rem, 3.5vw, 3rem); animation-delay: 0.5s; }
+        .bg-icon:nth-child(5) { top: 70%; left: 20%; font-size: clamp(1.6rem, 2.6vw, 2.2rem); animation-delay: 1.5s; }
+        .bg-icon:nth-child(6) { top: 40%; right: 5%; font-size: clamp(1.5rem, 2.5vw, 2rem); animation-delay: 0.8s; }
+        .bg-icon:nth-child(7) { bottom: 10%; left: 40%; font-size: clamp(1.8rem, 3vw, 2.5rem); animation-delay: 2.5s; }
 
         @keyframes floatAnim {
             0% { transform: translateY(0px) rotate(0deg); }
-            100% { transform: translateY(-20px) rotate(5deg); }
+            100% { transform: translateY(-18px) rotate(5deg); }
         }
 
-        /* === MAIN CONTAINER === */
+        /* =========================================================
+           4. KONTAINER UTAMA & HEADER (LOGO + JUDUL PROPORSIONAL)
+           ========================================================= */
         .container {
             position: relative;
             z-index: 1;
             width: 100%;
-            max-width: 900px;
-            padding: 40px 20px 20px 20px;
+            min-height: 100vh;
+            min-height: 100dvh;
+            max-width: calc(var(--list-max-width) + 4.5rem);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            min-height: 100vh;
+            align-items: center;
+            overflow-x: clip;           /* Cegah efek glow/hover menimbulkan scroll samping */
+            padding:
+                max(1.25rem, env(safe-area-inset-top))
+                max(1rem, env(safe-area-inset-right))
+                max(1.1rem, env(safe-area-inset-bottom))
+                max(1rem, env(safe-area-inset-left));
+            padding-block: clamp(1.25rem, 3vw, 2.3rem) clamp(1rem, 2.2vw, 1.5rem);
+            padding-inline: clamp(0.95rem, 3.2vw, 2.25rem);
         }
 
-        /* === HEADER / JUDUL === */
+        .content-wrap {
+            width: 100%;
+            max-width: var(--list-max-width);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1 0 auto;
+        }
+
+        /* Header dengan Logo & Judul selaras bersama halaman Bab I */
         header {
+            width: 100%;
             text-align: center;
+            margin-bottom: 1.5rem;                        /* Cadangan browser lama */
+            margin-bottom: clamp(1.25rem, 2.6vw, 2rem);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
             opacity: 0;
-            animation: fadeInUp 0.8s ease forwards;
-            margin-bottom: 24px;
+            animation: fadeInUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .header-text-group {
             display: flex;
             flex-direction: column;
             align-items: center;
         }
 
-        /* Logo Atas Tengah (Ukuran Proporsional & Profesional) */
+        /* Logo Proporsional, Tajam & Mempertahankan Desain Asli */
         .header-logo {
-            width: 75px;
-            height: auto;
-            margin-bottom: 12px;
-            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.25));
-            transition: transform 0.3s ease;
-        }
-        .header-logo:hover {
-            transform: scale(1.08);
+            display: block;
+            width: 5.25rem;                               /* Cadangan browser lama */
+            width: clamp(4.25rem, 9.5vw, 6.25rem);        /* Proporsional dari HP hingga PC */
+            height: auto;                                 /* Jaga rasio asli logo agar tidak gepeng */
+            object-fit: contain;
+            margin-bottom: 0.55rem;
+            margin-bottom: clamp(0.45rem, 0.95vw, 0.75rem);
+            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25));
+            transition: transform var(--transition-smooth);
         }
 
         header h1 {
-            font-size: 1.1rem;
+            font-size: 0.9rem;                            /* Cadangan browser lama */
+            font-size: clamp(0.76rem, 1.3vw, 1rem);
             color: var(--title-sub);
             font-weight: 700;
-            letter-spacing: 1.2px;
-            margin-bottom: 4px;
+            letter-spacing: 0.12em;
+            margin-bottom: 0.25rem;
             text-transform: uppercase;
+            line-height: 1.3;
         }
 
         header h2 {
-            font-size: 2.2rem;
+            font-size: 1.75rem;                           /* Cadangan browser lama */
+            font-size: clamp(1.3rem, 2.85vw, 2.1rem);     /* Proporsional terhadap logo */
             font-weight: 800;
             color: var(--text-main);
-            line-height: 1.25;
-            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+            line-height: 1.22;
+            letter-spacing: 0.015em;
+            max-width: 42rem;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.24);
         }
 
-        /* === BUTTON CONTAINER === */
+        .header-divider {
+            width: 4rem;
+            width: clamp(3.25rem, 7vw, 4.75rem);
+            height: 3px;
+            background-color: var(--icon-color);
+            border-radius: 9999px;
+            margin-top: 0.6rem;
+            margin-top: clamp(0.45rem, 1vw, 0.75rem);
+            opacity: 0.92;
+        }
+
+        /* =========================================================
+           5. DAFTAR & DESAIN TOMBOL MENU (BENTO CARD STYLE)
+           ========================================================= */
         .button-group {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.85rem;                                 /* Cadangan browser lama */
+            gap: var(--card-gap);
             width: 100%;
             margin: 0 auto;
         }
 
-        /* === DESAIN TOMBOL (BENTO CARD STYLE INDEX 2) === */
+        /* Tombol Materi (Pertemuan 1–6) */
         .course-btn {
+            position: relative;
+            overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 0.85rem;
+            gap: clamp(0.75rem, 1.5vw, 1.2rem);
             width: 100%;
-            padding: 20px 24px;
+            min-height: 4.35rem;                          /* Cadangan browser lama */
+            min-height: var(--card-min-height);
+            padding: 0.85rem 1.15rem;                     /* Cadangan browser lama */
+            padding: var(--card-pad-y) var(--card-pad-x);
+            border-radius: 1rem;                          /* Cadangan browser lama */
             border-radius: var(--border-radius);
             text-decoration: none;
-            color: #ffffff; 
+            color: var(--white);
             background-color: var(--card-bg);
-            border: var(--border-default);
+            border: 2px solid var(--icon-color);
             box-shadow: var(--shadow-soft);
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            touch-action: manipulation;                   /* Respons sentuh cepat */
+            -webkit-tap-highlight-color: transparent;
             opacity: 0;
-            animation: fadeInUp 0.6s ease forwards;
-            position: relative;
-            overflow: hidden;
+            animation: fadeInUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            transition:
+                transform var(--transition-smooth),
+                background-color var(--transition-smooth),
+                border-color var(--transition-smooth),
+                box-shadow var(--transition-smooth);
         }
 
-        /* Animasi Bergerak Saat Disentuh / Hover */
-        .course-btn:hover {
-            transform: scale(1.02) translateY(-4px);
-            background-color: var(--card-hover-bg);
-            border: var(--border-hover);
-            box-shadow: var(--shadow-hover);
+        /* Pemisah ruang tipis sebelum kelompok Aktivitas & Evaluasi (Games & Sumatif) */
+        .course-btn.card-group-start {
+            margin-top: clamp(0.35rem, 0.9vw, 0.7rem);
         }
 
-        .course-btn:hover .btn-icon-left i {
-            transform: scale(1.15) rotate(5deg);
+        /* Konsistensi aksen khusus kelompok Games & Latihan Sumatif */
+        .course-btn.card-action {
+            min-height: var(--card-action-min-height);
+            background: linear-gradient(90deg, #22446f 0%, #1E3A5F 100%);
+            border-color: var(--accent-mint-light);
+            box-shadow: 0 5px 16px rgba(0, 0, 0, 0.26), inset 0 0 0 1px rgba(136, 212, 171, 0.14);
         }
 
-        /* Efek Click */
-        .course-btn:active {
-            transform: scale(0.96);
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+        /* Efek Kilau Halus (Shimmer) berbasis transform agar ringan */
+        .course-btn::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            width: 55%;
+            background: linear-gradient(
+                115deg,
+                transparent 0%,
+                rgba(163, 228, 194, 0.14) 50%,
+                transparent 100%
+            );
+            transform: translateX(-180%) skewX(-20deg);
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
         }
 
-        /* Struktur Dalam Tombol */
+        /* Wadah Ikon Seragam & Minimalis */
         .btn-icon-left {
             flex-shrink: 0;
-            width: 48px;
-            height: 48px;
+            width: 2.9rem;                                /* Cadangan browser lama */
+            width: var(--icon-size);
+            height: 2.9rem;
+            height: var(--icon-size);
             display: flex;
             align-items: center;
             justify-content: center;
-            background: transparent; 
-            border-radius: 14px;
-            font-size: 1.6rem;
-            color: var(--icon-color) !important;
-            transition: transform 0.3s ease;
+            background-color: rgba(136, 212, 171, 0.13);
+            border: 1px solid rgba(136, 212, 171, 0.32);
+            border-radius: clamp(0.6rem, 1vw, 0.85rem);
+            color: var(--icon-color);
+            box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.08);
+            transition:
+                transform var(--transition-smooth),
+                background-color var(--transition-smooth),
+                border-color var(--transition-smooth),
+                color var(--transition-smooth);
         }
 
+        .card-action .btn-icon-left {
+            background-color: rgba(136, 212, 171, 0.22);
+            border-color: rgba(163, 228, 194, 0.48);
+        }
+
+        .menu-svg {
+            width: 56%;
+            height: 56%;
+            display: block;
+            transition: transform var(--transition-smooth);
+        }
+
+        /* Teks Tombol: Rata kiri agar rapi, utuh & mudah dibaca */
         .btn-text {
-            flex-grow: 1;
-            margin: 0 18px;
-            font-size: 15px;
+            flex: 1 1 auto;
+            min-width: 0;
+            font-size: 0.95rem;                           /* Cadangan browser lama */
+            font-size: var(--font-title);
             font-weight: 600;
-            line-height: 1.55;
-            text-align: justify;
-            text-justify: inter-word;
-            word-wrap: break-word;
+            line-height: 1.44;
+            text-align: left;
             overflow-wrap: break-word;
-            hyphens: auto;
+            color: var(--white);
         }
 
+        .card-action .btn-text {
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+
+        /* Panah Penunjuk Kanan yang Bersih */
         .btn-decor-right {
             flex-shrink: 0;
-            font-size: 1.1rem;
-            color: var(--icon-color);
-            opacity: 0.8;
-            display: flex;
-            gap: 10px;
-            align-items: center;
-        }
-
-        /* === DELAY ANIMASI MASUK TOMBOL === */
-        .btn-1 { animation-delay: 0.1s; }
-        .btn-2 { animation-delay: 0.2s; }
-        .btn-3 { animation-delay: 0.3s; }
-        .btn-4 { animation-delay: 0.4s; }
-        .btn-5 { animation-delay: 0.5s; }
-        .btn-6 { animation-delay: 0.6s; }
-        .btn-7 { animation-delay: 0.7s; }
-
-        /* FOOTER STYLING */
-        .page-footer {
-            width: 100%;
-            text-align: center;
-            padding-top: 20px;
-            padding-bottom: 10px;
-            border-top: 1px solid rgba(136, 212, 171, 0.3);
-            margin-top: 32px;
-        }
-
-        .page-footer p {
             font-size: 0.85rem;
-            font-weight: 700;
-            color: rgba(255, 255, 255, 0.85);
-            letter-spacing: 0.8px;
+            font-size: clamp(0.76rem, 1.25vw, 0.98rem);
+            color: var(--icon-color);
+            opacity: 0.72;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-right: 0.1rem;
+            transition:
+                transform var(--transition-smooth),
+                opacity var(--transition-smooth),
+                color var(--transition-smooth);
         }
 
-        /* === KEYFRAMES ANIMASI MASUK === */
-        @keyframes fadeInUp {
-            0% {
-                opacity: 0;
-                transform: translateY(30px);
+        /* =========================================================
+           6. ANIMASI INTERAKTIF (HOVER, FOKUS, KLIK & RIPPLE)
+           ========================================================= */
+
+        /* Efek Hover hanya pada perangkat dengan kursor/mouse */
+        @media (hover: hover) {
+            .header-logo:hover {
+                transform: scale(1.04);
             }
-            100% {
+
+            .course-btn:hover {
+                transform: translateX(5px) scale(1.006);
+                background-color: var(--card-hover-bg);
+                border-color: var(--accent-mint-light);
+                box-shadow: var(--shadow-hover);
+                z-index: 2;
+            }
+
+            .course-btn.card-action:hover {
+                background: linear-gradient(90deg, #274f80 0%, #23436b 100%);
+            }
+
+            .course-btn:hover::before {
+                transform: translateX(260%) skewX(-20deg);
+            }
+
+            .course-btn:hover .btn-icon-left {
+                transform: scale(1.06);
+                background-color: rgba(136, 212, 171, 0.24);
+                border-color: var(--accent-mint-light);
+                color: var(--accent-mint-light);
+            }
+
+            /* Animasi mikro ringan sesuai fungsi tiap tombol */
+            .course-btn:hover .icon-doc-new { transform: translateY(-1.5px) scale(1.07); }
+            .course-btn:hover .icon-doc-format { transform: scale(1.08); }
+            .course-btn:hover .icon-sheet { transform: scale(1.07); }
+            .course-btn:hover .icon-slide { transform: translateX(1.5px) scale(1.06); }
+            .course-btn:hover .icon-present { transform: translateY(-1.5px) scale(1.07); }
+            .course-btn:hover .icon-form { transform: scale(1.07); }
+            .course-btn:hover .icon-games { transform: rotate(-8deg) scale(1.09); }
+            .course-btn:hover .icon-sumatif { transform: translateY(-1.5px) scale(1.07); }
+
+            .course-btn:hover .btn-decor-right {
+                opacity: 1;
+                color: var(--accent-mint-light);
+                transform: translateX(4px);
+            }
+        }
+
+        /* Aksesibilitas Fokus Keyboard (Tombol Tab) */
+        .course-btn:focus-visible {
+            outline: 2.5px solid var(--accent-mint-light);
+            outline-offset: 3px;
+            background-color: var(--card-hover-bg);
+            box-shadow: 0 0 14px var(--card-glow);
+        }
+
+        /* Efek Tekan Cepat Saat Diklik / Disentuh */
+        .course-btn:active,
+        .course-btn.is-pressed {
+            transform: scale(0.985);
+            background-color: var(--card-hover-bg);
+            border-color: var(--accent-mint-light);
+            box-shadow:
+                0 3px 10px rgba(0, 0, 0, 0.3),
+                0 0 10px rgba(136, 212, 171, 0.32);
+            transition-duration: 0.1s;
+        }
+
+        .course-btn:active .btn-icon-left,
+        .course-btn.is-pressed .btn-icon-left {
+            transform: scale(0.93);
+            background-color: rgba(136, 212, 171, 0.28);
+        }
+
+        /* Efek Gelombang Ripple Saat Diklik / Disentuh */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            transform: scale(0);
+            background-color: rgba(136, 212, 171, 0.36);
+            animation: ripple-anim 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            pointer-events: none;
+        }
+
+        @keyframes ripple-anim {
+            to {
+                transform: scale(3.4);
+                opacity: 0;
+            }
+        }
+
+        /* Delay animasi masuk berurutan untuk 8 tombol */
+        .btn-1 { animation-delay: 0.04s; }
+        .btn-2 { animation-delay: 0.08s; }
+        .btn-3 { animation-delay: 0.12s; }
+        .btn-4 { animation-delay: 0.16s; }
+        .btn-5 { animation-delay: 0.20s; }
+        .btn-6 { animation-delay: 0.24s; }
+        .btn-7 { animation-delay: 0.28s; }
+        .btn-8 { animation-delay: 0.32s; }
+
+        /* Keyframes Animasi Masuk */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
                 opacity: 1;
                 transform: translateY(0);
             }
         }
 
-        /* === RESPONSIVE DESIGN === */
-        @media (max-width: 768px) {
-            .header-logo { width: 65px; }
-            header h1 { font-size: 0.95rem; }
-            header h2 { font-size: 1.6rem; }
-            
-            .course-btn {
-                padding: 16px 18px;
-                border-radius: 18px;
-            }
-
-            .btn-text {
-                font-size: 13.5px;
-                margin: 0 12px;
-            }
-
-            .btn-icon-left {
-                width: 42px; height: 42px; font-size: 1.3rem;
-            }
-            
-            .btn-decor-right {
-                font-size: 0.95rem;
-                gap: 6px;
-            }
-
-            .page-footer p { font-size: 0.78rem; }
+        /* =========================================================
+           7. FOOTER HALAMAN (DIPERTAHANKAN)
+           ========================================================= */
+        .page-footer {
+            width: 100%;
+            max-width: var(--list-max-width);
+            text-align: center;
+            padding: clamp(0.8rem, 1.8vw, 1.2rem) 0 0.2rem;
+            border-top: 1px solid rgba(136, 212, 171, 0.3);
+            margin-top: clamp(1rem, 2vw, 1.5rem);
+            flex-shrink: 0;
+            opacity: 0;
+            animation: fadeInUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.34s forwards;
         }
 
-        @media (max-width: 480px) {
-            .header-logo { width: 55px; }
-            header h2 { font-size: 1.35rem; }
+        .page-footer p {
+            font-size: 0.78rem;
+            font-size: clamp(0.68rem, 1.1vw, 0.86rem);
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.85);
+            letter-spacing: 0.05em;
+        }
 
-            .course-btn {
-                padding: 14px 15px;
-                border-radius: 16px;
+        /* =========================================================
+           8. BREAKPOINT RESPONSIF (HP, TABLET, LAPTOP, CHROMEBOOK, PC)
+           ========================================================= */
+
+        /* HP / Layar Pendek Mendatar (Landscape): Header sejajar + Grid 2 Kolom */
+        @media (max-height: 540px) and (min-width: 560px) {
+            :root {
+                --list-max-width: min(94vw, 56rem);
             }
-
-            .btn-text {
-                font-size: 13px;
-                margin: 0 10px;
+            .container {
+                padding-block: 0.75rem;
             }
-
+            header {
+                flex-direction: row;
+                justify-content: center;
+                gap: 0.9rem;
+                text-align: left;
+                margin-bottom: 0.85rem;
+            }
+            .header-text-group {
+                align-items: flex-start;
+            }
+            .header-logo {
+                width: 3.15rem;
+                margin-bottom: 0;
+            }
+            header h2 {
+                font-size: clamp(1rem, 2.1vw, 1.35rem);
+            }
+            .header-divider {
+                display: none;
+            }
+            .button-group {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.6rem;
+            }
+            /* Hilangkan margin atas agar baris ke-4 (Games & Sumatif) sejajar rata */
+            .course-btn.card-group-start {
+                margin-top: 0;
+            }
+            .course-btn,
+            .course-btn.card-action {
+                min-height: 3.65rem;
+                padding: 0.55rem 0.85rem;
+            }
             .btn-icon-left {
-                width: 36px; height: 36px; font-size: 1.15rem;
+                width: 2.3rem;
+                height: 2.3rem;
             }
+            .btn-text {
+                font-size: 0.78rem;
+                line-height: 1.32;
+            }
+        }
 
-            .page-footer p { font-size: 0.72rem; }
+        /* Tablet (Portrait & Landscape kecil) */
+        @media (min-width: 768px) {
+            :root {
+                --list-max-width: 48rem;
+            }
+        }
+
+        /* Laptop & Chromebook (1024px – 1366px) */
+        @media (min-width: 1024px) {
+            :root {
+                --list-max-width: 54rem;
+            }
+        }
+
+        /* PC / Desktop layar besar (>= 1440px) */
+        @media (min-width: 1440px) {
+            :root {
+                --list-max-width: 60rem;
+                --card-min-height: 5.15rem;
+                --card-action-min-height: 5.45rem;
+                --icon-size: 3.55rem;
+                --font-title: 1.08rem;
+            }
+            .header-logo {
+                width: clamp(5rem, 6vw, 6.5rem);
+            }
+            .course-btn {
+                border-width: 2.5px;
+            }
+        }
+
+        /* Dukungan Aksesibilitas: Hormati pengaturan kurangi gerakan */
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            .bg-icon,
+            header,
+            .course-btn,
+            .page-footer,
+            .ripple {
+                animation: none;
+                opacity: 1;
+                transform: none;
+            }
+            .header-logo,
+            .course-btn,
+            .course-btn::before,
+            .btn-icon-left,
+            .menu-svg,
+            .btn-decor-right {
+                transition: none;
+            }
+            .header-logo:hover,
+            .course-btn:hover,
+            .course-btn:active,
+            .course-btn.is-pressed,
+            .course-btn:hover .btn-icon-left,
+            .course-btn:hover .menu-svg,
+            .course-btn:hover .btn-decor-right {
+                transform: none;
+            }
+            .course-btn::before {
+                display: none;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- Dekorasi Background -->
-    <div class="bg-decorations">
+    <!-- Dekorasi Background (7 ikon asli dipertahankan persis) -->
+    <div class="bg-decorations" aria-hidden="true">
         <i class="fa-solid fa-globe bg-icon"></i>
         <i class="fa-solid fa-shield-halved bg-icon"></i>
         <i class="fa-solid fa-check-double bg-icon"></i>
@@ -322,139 +646,250 @@
 
     <div class="container">
         
-        <div>
-            <!-- Header / Judul -->
+        <div class="content-wrap">
+            <!-- Header / Judul (Teks & Logo Asli Dipertahankan) -->
             <header>
-                <!-- Logo Paling Atas Tengah -->
                 <img src="https://cdn.phototourl.com/member/2026-10-20-301bf8f0-f5cd-4de0-a3fd-b9b3a2d0e3e0.png" alt="Logo Informatika Fun" class="header-logo">
-                <h1>KELAS VII – BAB III</h1>
-                <h2>PEMANFAATAN PERANGKAT TEKNOLOGI DIGITAL </h2>
+                <div class="header-text-group">
+                    <h1>KELAS VII – BAB III</h1>
+                    <h2>PEMANFAATAN PERANGKAT TEKNOLOGI DIGITAL </h2>
+                    <div class="header-divider" aria-hidden="true"></div>
+                </div>
             </header>
 
-            <!-- Kumpulan Tombol Materi -->
-            <main class="button-group">
+            <!-- Kumpulan 8 Tombol Materi (Teks, Urutan & URL Dipertahankan Asli) -->
+            <main class="button-group" aria-label="Daftar Materi Kelas VII Bab III">
                 
-                <!-- Tombol 1 -->
+                <!-- Tombol 1: Ikon Dokumen Baru - Membuat & Menyimpan Dokumen -->
                 <a href="https://riski902-alt.github.io/WEBSITE-INFORMATIKA-FUN-/index.html?id=kelas7-sem1-bab3-pertemuan1" class="course-btn btn-1">
-                    <div class="btn-icon-left">
-                        <i class="fa-solid fa-file-circle-check"></i>
+                    <div class="btn-icon-left" aria-hidden="true">
+                        <svg class="menu-svg icon-doc-new" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="12" y1="18" x2="12" y2="12"></line>
+                            <line x1="9" y1="15" x2="15" y2="15"></line>
+                        </svg>
                     </div>
                     <div class="btn-text">
                         Pertemuan 1: Perangkat pengolah dokumen online dan offline: membuat dan menyimpan dokumen
                     </div>
-                    <div class="btn-decor-right">
-                        <i class="fa-solid fa-quote-right"></i>
-                        <i class="fa-solid fa-question"></i>
+                    <div class="btn-decor-right" aria-hidden="true">
+                        <i class="fa-solid fa-chevron-right"></i>
                     </div>
                 </a>
 
-                <!-- Tombol 2 -->
+                <!-- Tombol 2: Ikon Dokumen Berformat - Pengaturan Format Laporan -->
                 <a href="https://riski902-alt.github.io/WEBSITE-INFORMATIKA-FUN-/index.html?id=kelas7-sem1-bab3-pertemuan2" class="course-btn btn-2">
-                    <div class="btn-icon-left">
-                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    <div class="btn-icon-left" aria-hidden="true">
+                        <svg class="menu-svg icon-doc-format" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="8" y1="9" x2="10.5" y2="9"></line>
+                            <line x1="8" y1="13" x2="16" y2="13"></line>
+                            <line x1="8" y1="17" x2="14" y2="17"></line>
+                        </svg>
                     </div>
                     <div class="btn-text">
                         Pertemuan 2: Pengolah dokumen: pengaturan format untuk menyusun laporan sederhana
                     </div>
-                    <div class="btn-decor-right">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                        <i class="fa-solid fa-file-circle-xmark"></i>
+                    <div class="btn-decor-right" aria-hidden="true">
+                        <i class="fa-solid fa-chevron-right"></i>
                     </div>
                 </a>
 
-                <!-- Tombol 3 -->
+                <!-- Tombol 3: Ikon Tabel Lembar Kerja - Penerapan Lembar Kerja untuk Laporan -->
                 <a href="https://riski902-alt.github.io/WEBSITE-INFORMATIKA-FUN-/index.html?id=kelas7-sem1-bab3-pertemuan3" class="course-btn btn-3">
-                    <div class="btn-icon-left">
-                        <i class="fa-regular fa-newspaper"></i>
+                    <div class="btn-icon-left" aria-hidden="true">
+                        <svg class="menu-svg icon-sheet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                            <path d="M3 9.5h18"></path>
+                            <path d="M3 14.75h18"></path>
+                            <path d="M9 4v16"></path>
+                            <path d="M15 4v16"></path>
+                            <rect x="9" y="9.5" width="6" height="5.25" fill="currentColor" fill-opacity="0.32" stroke="none"></rect>
+                        </svg>
                     </div>
                     <div class="btn-text">
                         Pertemuan 3: Penerapan lembar kerja untuk laporan (lanjutan TP 1.2)
                     </div>
-                    <div class="btn-decor-right">
-                        <i class="fa-solid fa-camera"></i>
-                        <i class="fa-solid fa-microphone"></i>
+                    <div class="btn-decor-right" aria-hidden="true">
+                        <i class="fa-solid fa-chevron-right"></i>
                     </div>
                 </a>
 
-                <!-- Tombol 4 -->
+                <!-- Tombol 4: Ikon Layar Salindia - Menyusun Salindia Presentasi -->
                 <a href="https://riski902-alt.github.io/WEBSITE-INFORMATIKA-FUN-/index.html?id=kelas7-sem1-bab3-pertemuan4" class="course-btn btn-4">
-                    <div class="btn-icon-left">
-                        <i class="fa-solid fa-users-viewfinder"></i>
+                    <div class="btn-icon-left" aria-hidden="true">
+                        <svg class="menu-svg icon-slide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2.5" y="3.5" width="19" height="13.5" rx="2"></rect>
+                            <path d="M12 17v3.5"></path>
+                            <path d="M8 20.5h8"></path>
+                            <line x1="7" y1="8" x2="17" y2="8"></line>
+                            <line x1="7" y1="12.5" x2="12" y2="12.5"></line>
+                            <rect x="14.5" y="10.8" width="3" height="3.2" rx="0.5" fill="currentColor" stroke="none"></rect>
+                        </svg>
                     </div>
                     <div class="btn-text">
                         Pertemuan 4: Perangkat pengolah materi presentasi: menyusun salindia
                     </div>
-                    <div class="btn-decor-right">
-                        <i class="fa-solid fa-mobile-screen"></i>
-                        <i class="fa-regular fa-comments"></i>
+                    <div class="btn-decor-right" aria-hidden="true">
+                        <i class="fa-solid fa-chevron-right"></i>
                     </div>
                 </a>
 
-                <!-- Tombol 5 -->
+                <!-- Tombol 5: Ikon Presentasi Grafik - Menyajikan Informasi dari Laporan -->
                 <a href="https://riski902-alt.github.io/WEBSITE-INFORMATIKA-FUN-/index.html?id=kelas7-sem1-bab3-pertemuan5" class="course-btn btn-5">
-                    <div class="btn-icon-left">
-                        <i class="fa-solid fa-bullhorn"></i>
+                    <div class="btn-icon-left" aria-hidden="true">
+                        <svg class="menu-svg icon-present" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 3.5h20"></path>
+                            <path d="M20 3.5v11.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V3.5"></path>
+                            <path d="M12 17v3.5"></path>
+                            <path d="M8.5 20.5h7"></path>
+                            <path d="M8 13.5v-3"></path>
+                            <path d="M12 13.5v-6"></path>
+                            <path d="M16 13.5v-4"></path>
+                        </svg>
                     </div>
                     <div class="btn-text">
                         Pertemuan 5: Pengolah presentasi: menyajikan informasi dari laporan
                     </div>
-                    <div class="btn-decor-right">
-                        <i class="fa-solid fa-list-check"></i>
-                        <i class="fa-solid fa-share-nodes"></i>
+                    <div class="btn-decor-right" aria-hidden="true">
+                        <i class="fa-solid fa-chevron-right"></i>
                     </div>
                 </a>
 
-                <!-- Tombol 6 -->
-                <a href="https://riski902-alt.github.io/WEBSITE-INFORMATIKA-FUN-/index.html?id=kelas7-sem1-bab3-pertemuan5" class="course-btn btn-5">
-                    <div class="btn-icon-left">
-                        <i class="fa-solid fa-bullhorn"></i>
+                <!-- Tombol 6: Ikon Formulir Online - Membuat Formulir & Membaca Hasil -->
+                <a href="https://riski902-alt.github.io/WEBSITE-INFORMATIKA-FUN-/index.html?id=kelas7-sem1-bab3-pertemuan5" class="course-btn btn-6">
+                    <div class="btn-icon-left" aria-hidden="true">
+                        <svg class="menu-svg icon-form" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3.5" y="3" width="17" height="18" rx="2.5"></rect>
+                            <path d="M3.5 7.5h17"></path>
+                            <circle cx="8" cy="12" r="1.25" fill="currentColor" stroke="none"></circle>
+                            <line x1="11.5" y1="12" x2="16.5" y2="12"></line>
+                            <circle cx="8" cy="16.5" r="1.25" fill="currentColor" stroke="none"></circle>
+                            <line x1="11.5" y1="16.5" x2="16.5" y2="16.5"></line>
+                        </svg>
                     </div>
                     <div class="btn-text">
                         Pertemuan 6: PAplikasi formulir online: membuat formulir dan membaca hasilnya
                     </div>
-                    <div class="btn-decor-right">
-                        <i class="fa-solid fa-list-check"></i>
-                        <i class="fa-solid fa-share-nodes"></i>
+                    <div class="btn-decor-right" aria-hidden="true">
+                        <i class="fa-solid fa-chevron-right"></i>
                     </div>
                 </a>
 
-                <!-- Tombol 6 (Games) -->
-                <a href="games.html" class="course-btn btn-6">
-                    <div class="btn-icon-left">
-                        <i class="fa-solid fa-gamepad"></i>
+                <!-- Tombol 7: Kelompok Aktivitas - Ikon Gamepad (Games BAB 3) -->
+                <a href="games.html" class="course-btn card-action card-group-start btn-7">
+                    <div class="btn-icon-left" aria-hidden="true">
+                        <svg class="menu-svg icon-games" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="6" width="20" height="12" rx="4"></rect>
+                            <path d="M6 12h4"></path>
+                            <path d="M8 10v4"></path>
+                            <circle cx="15.5" cy="10.5" r="1" fill="currentColor" stroke="none"></circle>
+                            <circle cx="17.5" cy="13.5" r="1" fill="currentColor" stroke="none"></circle>
+                        </svg>
                     </div>
                     <div class="btn-text">
                         Games BAB 3
                     </div>
-                    <div class="btn-decor-right">
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-magnifying-glass"></i>
+                    <div class="btn-decor-right" aria-hidden="true">
+                        <i class="fa-solid fa-chevron-right"></i>
                     </div>
                 </a>
 
-                <!-- Tombol 7 (Ulangan) -->
-                <a href="https://riski902.github.io/informatika-fun/ulangan.html?kelas=VII&id=ULANGAN-SEM1-BAB3-KELASVII" class="course-btn btn-7">
-                    <div class="btn-icon-left">
-                        <i class="fa-solid fa-clipboard-check"></i>
+                <!-- Tombol 8: Kelompok Evaluasi - Ikon Papan Centang (Latihan Sumatif Akhir BAB 3) -->
+                <a href="https://riski902.github.io/informatika-fun/ulangan.html?kelas=VII&id=ULANGAN-SEM1-BAB3-KELASVII" class="course-btn card-action btn-8">
+                    <div class="btn-icon-left" aria-hidden="true">
+                        <svg class="menu-svg icon-sumatif" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="8" y="2" width="8" height="4" rx="1"></rect>
+                            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                            <path d="m9 14 2 2 4-4"></path>
+                        </svg>
                     </div>
                     <div class="btn-text">
                         Latihan Sumatif Akhir BAB 3
                     </div>
-                    <div class="btn-decor-right">
-                        <i class="fa-solid fa-trophy"></i>
-                        <i class="fa-solid fa-pencil"></i>
+                    <div class="btn-decor-right" aria-hidden="true">
+                        <i class="fa-solid fa-chevron-right"></i>
                     </div>
                 </a>
 
             </main>
         </div>
 
-        <!-- Footer Halaman -->
+        <!-- Footer Halaman (Dipertahankan) -->
         <footer class="page-footer">
             <p>INFORMATIKA FUN @ By: Riski Amalia, S.Pd</p>
         </footer>
 
     </div>
 
+    <!-- Script JavaScript Ringan untuk Efek Klik/Ripple, Sentuh & Keyboard -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const buttons = document.querySelectorAll('.course-btn');
+            // Mengecek langsung pengaturan "kurangi gerakan" dari perangkat pengguna
+            const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+            function createRipple(button, clientX, clientY) {
+                button.classList.add('is-pressed');
+
+                // Jika mode kurangi gerakan aktif, cukup tampilkan efek tekan tanpa gelombang
+                if (reducedMotionQuery.matches) return;
+
+                const oldRipple = button.querySelector('.ripple');
+                if (oldRipple) {
+                    oldRipple.remove();
+                }
+
+                const rect = button.getBoundingClientRect();
+                const posX = (clientX !== null) ? clientX - rect.left : rect.width / 2;
+                const posY = (clientY !== null) ? clientY - rect.top : rect.height / 2;
+
+                const ripple = document.createElement('span');
+                const size = Math.max(rect.width, rect.height);
+                const radius = size / 2;
+
+                ripple.style.width = ripple.style.height = `${size}px`;
+                ripple.style.left = `${posX - radius}px`;
+                ripple.style.top = `${posY - radius}px`;
+                ripple.classList.add('ripple');
+
+                // Bersihkan elemen otomatis setelah animasi selesai agar memori tetap hemat
+                ripple.addEventListener('animationend', () => {
+                    ripple.remove();
+                });
+
+                button.appendChild(ripple);
+            }
+
+            function releasePress(button) {
+                button.classList.remove('is-pressed');
+            }
+
+            buttons.forEach(button => {
+                // pointerdown otomatis mendukung Mouse, Layar Sentuh (HP/Tablet) & Stylus
+                button.addEventListener('pointerdown', (e) => {
+                    if (e.pointerType === 'mouse' && e.button !== 0) return;
+                    createRipple(button, e.clientX, e.clientY);
+                });
+
+                // Lepas efek tekan saat jari diangkat atau layar digeser untuk scroll
+                ['pointerup', 'pointercancel', 'pointerleave'].forEach(evt => {
+                    button.addEventListener(evt, () => releasePress(button));
+                });
+
+                // Dukungan navigasi keyboard (Enter atau Spasi)
+                button.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        createRipple(button, null, null);
+                    }
+                });
+
+                button.addEventListener('keyup', () => releasePress(button));
+                button.addEventListener('blur', () => releasePress(button));
+            });
+        });
+    </script>
 </body>
 </html>
